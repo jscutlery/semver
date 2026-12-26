@@ -12,6 +12,11 @@
       "type": "boolean",
       "default": false
     },
+    "silent": {
+      "description": "Suppress all version executor log messages, including warnings and errors.",
+      "type": "boolean",
+      "default": false
+    },
     "noVerify": {
       "description": "Bypass pre-commit or commit-msg git hooks during the commit phase.",
       "type": "boolean",

@@ -11,7 +11,7 @@ import {
   type DependencyRoot,
 } from './utils/get-project-dependencies';
 import { tryPush } from './utils/git';
-import { logStep } from './utils/logger';
+import { logStep, withSilentLogging } from './utils/logger';
 import { verifyNpmAuth } from './utils/npm';
 import { runPostTargets } from './utils/post-target';
 import { formatTag, formatTagPrefix } from './utils/tag';
@@ -23,7 +23,16 @@ import {
   type CommonVersionOptions,
 } from './version';
 
-export default async function version(
+export default function version(
+  options: VersionBuilderSchema,
+  context: ExecutorContext,
+): Promise<{ success: boolean }> {
+  return withSilentLogging(options.silent ?? false, () =>
+    runVersion(options, context),
+  );
+}
+
+async function runVersion(
   options: VersionBuilderSchema,
   context: ExecutorContext,
 ): Promise<{ success: boolean }> {
