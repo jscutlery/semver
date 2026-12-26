@@ -334,6 +334,30 @@ describe('@jscutlery/semver:version', () => {
       );
     });
 
+    it('should silence only the requested version run', async () => {
+      mockTryBump.mockResolvedValue(null);
+
+      const results = await Promise.all([
+        version({ ...options, silent: true }, context),
+        version(options, context),
+      ]);
+
+      expect(results).toEqual([{ success: true }, { success: true }]);
+      expect(logger.info).toHaveBeenCalledTimes(1);
+    });
+
+    it('should still return failures in silent mode', async () => {
+      mockGetDependencyRoots.mockRejectedValue('thrown error');
+
+      const result = await version(
+        { ...options, trackDeps: true, silent: true },
+        context,
+      );
+
+      expect(result).toEqual({ success: false });
+      expect(logger.error).not.toHaveBeenCalled();
+    });
+
     it('should not version if no commits since last release', async () => {
       mockTryBump.mockResolvedValue(null);
 

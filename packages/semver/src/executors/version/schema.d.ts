@@ -17,6 +17,7 @@ export type PresetOpt = Preset | Record<string, any>; // Custom preset, see: htt
 
 export interface VersionBuilderSchema {
   dryRun?: boolean;
+  silent?: boolean;
   noVerify?: boolean;
   push?: boolean;
   verifyNpmAuth?: boolean;
